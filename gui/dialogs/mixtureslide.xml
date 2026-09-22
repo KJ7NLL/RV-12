@@ -25,8 +25,104 @@
         <property>controls/engines/engine/mixture</property>
         <live>true</live>
     </text>
+
     <text>
-        <property>engines/engine/rpm</property>
+        <label>Induced drag</label>
+    </text>
+
+    <slider>
+        <name>Induced drag</name>
+        <property>/fdm/jsbsim/aero/tuning/induced-drag</property>
+        <min>0</min>
+        <max>6</max>
+        <live>true</live>
+        <binding>
+            <command>dialog-apply</command>
+        </binding>
+    </slider>
+
+    <text>
+        <property>/fdm/jsbsim/aero/tuning/induced-drag</property>
+        <live>true</live>
+    </text>
+
+    <text>
+        <label>Zero lift drag</label>
+    </text>
+
+    <slider>
+        <name>Zero lift drag</name>
+        <property>/fdm/jsbsim/aero/tuning/zero-lift-drag</property>
+        <min>0</min>
+        <max>2</max>
+        <live>true</live>
+        <binding>
+            <command>dialog-apply</command>
+        </binding>
+    </slider>
+
+    <text>
+        <property>/fdm/jsbsim/aero/tuning/zero-lift-drag</property>
+        <live>true</live>
+    </text>
+
+    <text>
+        <label>Lift flap</label>
+    </text>
+
+    <slider>
+        <name>Lift flap</name>
+        <property>/fdm/jsbsim/aero/tuning/lift-flap</property>
+        <min>0</min>
+        <max>2</max>
+        <live>true</live>
+        <binding>
+            <command>dialog-apply</command>
+        </binding>
+    </slider>
+
+    <text>
+        <property>/fdm/jsbsim/aero/tuning/lift-flap</property>
+        <live>true</live>
+    </text>
+
+    <text>
+        <label>Drag flap</label>
+    </text>
+
+    <slider>
+        <name>Drag flap</name>
+        <property>/fdm/jsbsim/aero/tuning/drag-flap</property>
+        <min>0</min>
+        <max>2</max>
+        <live>true</live>
+        <binding>
+            <command>dialog-apply</command>
+        </binding>
+    </slider>
+
+    <text>
+        <property>/fdm/jsbsim/aero/tuning/drag-flap</property>
+        <live>true</live>
+    </text>
+
+    <text>
+        <label>Wing lift</label>
+    </text>
+
+    <slider>
+        <name>Lift</name>
+        <property>/fdm/jsbsim/aero/tuning/wing-lift</property>
+        <min>0</min>
+        <max>2</max>
+        <live>true</live>
+        <binding>
+            <command>dialog-apply</command>
+        </binding>
+    </slider>
+
+    <text>
+        <property>/fdm/jsbsim/aero/tuning/wing-lift</property>
         <live>true</live>
     </text>
 </PropertyList>

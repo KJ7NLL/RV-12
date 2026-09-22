@@ -39,6 +39,7 @@
 
 -->
 
+
  <metrics>
    <wingarea  unit="FT2">  127.00 </wingarea>
    <wingspan  unit="FT" >   26.75 </wingspan>
@@ -73,7 +74,7 @@
    <location name="CG" unit="IN">
      <x>   -10.17 </x>
      <y>   0.00   </y>
-     <z>   30.86  </z>
+     <z>   44.325590551181102  </z>
    </location>
    <pointmass name="Payload">
     <description>Pilot</description>
@@ -186,14 +187,13 @@
     </location>
     <static_friction>  1.00 </static_friction>
     <dynamic_friction> 1.00 </dynamic_friction>
-    <spring_coeff unit="LBS/FT">       15000 </spring_coeff>
-    <damping_coeff unit="LBS/FT/SEC">  1320.00 </damping_coeff>
+    <spring_coeff unit="LBS/FT">       132 </spring_coeff>
+    <damping_coeff unit="LBS/FT/SEC">  132.00 </damping_coeff>
   </contact>
 
  </ground_reactions>
 
  <propulsion>
-
    <engine file="RV-12is_engine">
     <location unit="IN">
       <x>  -76.613779527559055 </x>
@@ -226,7 +226,7 @@
      <location unit="IN">
        <x>   9.52 </x>
        <y>   0.00 </y>
-       <z>   0.00 </z>
+       <z>   35.4331 </z>
      </location>
      <capacity unit="LBS">  120 </capacity>
      <contents unit="LBS">  120 </contents>
@@ -235,7 +235,7 @@
      <location unit="IN">
        <x>   9.52 </x>
        <y>   0.00 </y>
-       <z>   0.00 </z>
+       <z>   35.4331 </z>
      </location>
      <capacity unit="LBS">  0.005 </capacity>
      <contents unit="LBS">  0.0 </contents>
@@ -244,7 +244,7 @@
      <location unit="IN">
        <x>   9.52 </x>
        <y>   0.00 </y>
-       <z>   0.00 </z>
+       <z>   35.4331 </z>
      </location>
      <capacity unit="LBS">  0.005 </capacity>
      <contents unit="LBS">  0.0 </contents>
@@ -444,11 +444,17 @@
 
  <aerodynamics>
 
+<property value="0.293333">aero/tuning/zero-lift-drag</property>
+<property value="1.12">aero/tuning/induced-drag</property>
+<property value="0.2">aero/tuning/lift-flap</property>
+<property value="1">aero/tuning/drag-flap</property>
+<property value="0.85">aero/tuning/wing-lift</property>
   <axis name="LIFT">
 
     <function name="aero/force/Lift_alpha">
       <description>Lift due to alpha</description>
       <product>
+          <property>aero/tuning/wing-lift</property>
           <property>aero/qbar-psf</property>
           <property>metrics/Sw-sqft</property>
           <table>
@@ -466,6 +472,7 @@
     <function name="aero/force/Lift_flap">
        <description>Delta Lift due to flaps</description>
        <product>
+           <property>aero/tuning/lift-flap</property>
            <property>aero/qbar-psf</property>
            <property>metrics/Sw-sqft</property>
            <property>fcs/flap-pos-deg</property>
@@ -502,6 +509,7 @@
        <product>
           <property>aero/qbar-psf</property>
           <property>metrics/Sw-sqft</property>
+          <property>aero/tuning/zero-lift-drag</property>
           <table>
             <independentVar lookup="row">aero/alpha-rad</independentVar>
             <tableData>
@@ -518,6 +526,7 @@
     <function name="aero/force/Drag_induced">
        <description>Induced drag</description>
          <product>
+           <property>aero/tuning/induced-drag</property>
            <property>aero/qbar-psf</property>
            <property>metrics/Sw-sqft</property>
            <property>aero/cl-squared</property>
@@ -545,6 +554,7 @@
     <function name="aero/force/Drag_flap">
        <description>Drag due to flaps</description>
          <product>
+           <property>aero/tuning/drag-flap</property>
            <property>aero/qbar-psf</property>
            <property>metrics/Sw-sqft</property>
            <property>fcs/flap-pos-deg</property>
@@ -676,7 +686,7 @@
            <property>metrics/Sw-sqft</property>
            <property>metrics/cbarw-ft</property>
            <property>aero/alpha-rad</property>
-           <value>-0.5</value>
+           <value>-0.3</value>
        </product>
     </function>
 

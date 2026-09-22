@@ -85,13 +85,13 @@
                     <label>RV-12iS</label>
                     <enabled type="bool">true</enabled>
 
-                    <!-- <item>
+                    <item>
                         <label>mixture slider</label>
                         <binding>
                             <command>dialog-show</command>
                             <dialog-name>mixtureslide</dialog-name>
                         </binding>
-                    </item> -->
+                    </item>
 
                 </menu>
             </default>
