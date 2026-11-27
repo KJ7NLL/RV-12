@@ -2,7 +2,7 @@
 
 <PropertyList>
 
-<path>pilot.ac</path>
+<path>Aircraft/RV-12/Models/pilot.ac</path>
 
     <animation>
         <type>select</type>
